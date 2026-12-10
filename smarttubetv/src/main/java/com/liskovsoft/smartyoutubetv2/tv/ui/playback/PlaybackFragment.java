@@ -1156,8 +1156,8 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     }
 
     @Override
-    public Throwable getFatalError() {
-        return mExoPlayerController.getFatalError();
+    public Throwable getUnthrownError() {
+        return mExoPlayerController.getUnthrownError();
     }
 
     // End Engine Events
@@ -1607,6 +1607,11 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
 
     @Override
     public boolean isEmbed() {
+        return false;
+    }
+
+    @Override
+    public boolean isEmbedMuted() {
         return false;
     }
 
