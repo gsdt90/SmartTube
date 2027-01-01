@@ -39,6 +39,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
 import com.liskovsoft.smartyoutubetv2.common.misc.AppDataSourceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.BrowseProcessorManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
+import com.liskovsoft.smartyoutubetv2.common.misc.PlaylistState;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager.AccountChangeListener;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AccountsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.BlockedChannelData;
@@ -486,6 +487,12 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         }
 
         VideoGroup group = item.getGroup();
+
+        // The grid of the previous section can still ask for its next page after the switch.
+        // The result would be added to the current section.
+        if (group != null && group.getSection() != null && mCurrentSection != null && group.getSection().getId() != mCurrentSection.getId()) {
+            return;
+        }
 
         continueGroup(group);
     }
@@ -1139,6 +1146,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     @Override
     public void onAccountChanged(Account account) {
         Log.d(TAG, "On account changed");
+
+        PlaylistState.clear();
 
         if (getView() == null) {
             return;
